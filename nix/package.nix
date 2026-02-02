@@ -1,49 +1,33 @@
-{ pkgs, lib }:
+{ pkgs }:
 pkgs.buildNpmPackage {
-  pname = "xnode-nextjs-template";
+  pname = "xnode-monetization";
   version = "1.0.0";
-  src = ../nextjs-app;
+  src = ../astro-app;
 
   npmDeps = pkgs.importNpmLock {
-    npmRoot = ../nextjs-app;
+    npmRoot = ../astro-app;
   };
   npmConfigHook = pkgs.importNpmLock.npmConfigHook;
 
+  # Add a shebang to the server js file, then patch the shebang to use a nixpkgs nodes binary
   postBuild = ''
-    # Add a shebang to the server js file, then patch the shebang to use a
-    # nixpkgs nodes binary
-    sed -i '1s|^|#!/usr/bin/env node\n|' .next/standalone/server.js
-    patchShebangs .next/standalone/server.js
+    sed -i '1s|^|#!/usr/bin/env node\n|' dist/server/entry.mjs
+    patchShebangs dist/server/entry.mjs
   '';
 
   installPhase = ''
-    runHook preInstall
-
     mkdir -p $out/{share,bin}
 
-    cp -r .next/standalone $out/share/homepage/
-    # cp -r .env $out/share/homepage/
-    cp -r public $out/share/homepage/public
+    cp -r dist/* $out/share
 
-    mkdir -p $out/share/homepage/.next
-    cp -r .next/static $out/share/homepage/.next/static
+    chmod +x $out/share/server/entry.mjs
 
-    # https://github.com/vercel/next.js/discussions/58864
-    ln -s /var/cache/nextjs-app $out/share/homepage/.next/cache
-
-    chmod +x $out/share/homepage/server.js
-
-    # we set a default port to support "nix run ..."
-    makeWrapper $out/share/homepage/server.js $out/bin/xnode-nextjs-template \
-      --set-default PORT 3000 \
-      --set-default HOSTNAME 0.0.0.0
-
-    runHook postInstall
+    makeWrapper $out/share/server/entry.mjs $out/bin/xnode-monetization
   '';
 
   doDist = false;
 
   meta = {
-    mainProgram = "xnode-nextjs-template";
+    mainProgram = "xnode-monetization";
   };
 }

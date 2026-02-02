@@ -1,8 +1,8 @@
 {
-  description = "Nextjs app running on Xnode!";
+  description = "Monetization layer on top of Xnode Auth.";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
     systems.url = "github:nix-systems/default";
   };
 
@@ -30,14 +30,6 @@
         { pkgs, ... }:
         {
           default = pkgs.callPackage ./nix/package.nix { };
-        }
-      );
-
-      checks = eachSystem (
-        { pkgs, system, ... }:
-        {
-          package = self.packages.${system}.default;
-          nixos-module = pkgs.callPackage ./nix/nixos-test.nix { };
         }
       );
 
