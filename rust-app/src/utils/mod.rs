@@ -1,9 +1,7 @@
-pub mod controller;
+pub mod config;
 pub mod decimals;
 pub mod env;
-pub mod manual_tokens;
+pub mod settings;
 pub mod signature_validator;
-pub mod staking;
 pub mod time;
-pub mod wallet;
 pub mod xnode;

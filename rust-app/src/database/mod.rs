@@ -2,16 +2,9 @@ use sqlx::{Pool, Postgres, postgres::PgPoolOptions};
 
 use crate::utils::env::database;
 
-pub mod agreement;
-pub mod claim;
-pub mod credits;
-pub mod deployment_signature;
-pub mod manual_tokens;
-pub mod nft_staking;
-pub mod participated;
-pub mod promo_code;
-pub mod tokenized_server;
-pub mod tokens_claimed;
+pub mod erc20_deposits;
+pub mod erc20_withdrawals;
+pub mod resources;
 
 pub type DatabaseConnection = Pool<Postgres>;
 
@@ -35,16 +28,10 @@ pub async fn create_connection() -> DatabaseConnection {
         .await
         .unwrap_or_else(|e| panic!("Could not establish database connection: {e}"));
 
-    agreement::create_table(&connection).await;
-    claim::create_table(&connection).await;
-    credits::create_table(&connection).await;
-    deployment_signature::create_table(&connection).await;
-    manual_tokens::create_table(&connection).await;
-    participated::create_table(&connection).await;
-    promo_code::create_table(&connection).await;
-    nft_staking::create_table(&connection).await;
-    tokenized_server::create_table(&connection).await;
-    tokens_claimed::create_table(&connection).await;
+    // TODO create tables with migrations instead?
+    erc20_deposits::create_table(&connection).await;
+    erc20_withdrawals::create_table(&connection).await;
+    resources::create_table(&connection).await;
 
     connection
 }

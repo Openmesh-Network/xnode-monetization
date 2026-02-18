@@ -1,6 +1,6 @@
 { pkgs }:
 pkgs.buildNpmPackage {
-  pname = "xnode-monetization";
+  pname = "xnode-monetization-frontend";
   version = "1.0.0";
   src = ../astro-app;
 
@@ -22,12 +22,12 @@ pkgs.buildNpmPackage {
 
     chmod +x $out/share/server/entry.mjs
 
-    makeWrapper $out/share/server/entry.mjs $out/bin/xnode-monetization
+    makeWrapper $out/share/server/entry.mjs $out/bin/xnode-monetization-frontend
   '';
 
   doDist = false;
 
   meta = {
-    mainProgram = "xnode-monetization";
+    mainProgram = "xnode-monetization-frontend";
   };
 }
